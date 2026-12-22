@@ -1,0 +1,20 @@
+services:
+  rudge-portfolio:
+    image: nginx:alpine
+    container_name: rudge-portfolio
+    restart: unless-stopped
+    volumes:
+      - /opt/rudge-portfolio-site:/usr/share/nginx/html:ro
+    networks:
+      - root_default
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=root_default
+      - "traefik.http.routers.rudge-portfolio.rule=Host(`rudge.8april.com.br`)"
+      - traefik.http.routers.rudge-portfolio.entrypoints=websecure
+      - traefik.http.routers.rudge-portfolio.tls=true
+      - traefik.http.routers.rudge-portfolio.tls.certresolver=letsencrypt
+      - traefik.http.services.rudge-portfolio.loadbalancer.server.port=80
+networks:
+  root_default:
+    external: true
