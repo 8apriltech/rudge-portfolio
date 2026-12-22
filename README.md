@@ -5,7 +5,7 @@ Portfólio pessoal de Rudge Santana, em português e inglês: https://rudge.8apr
 Site estático, sem etapa de build.
 
 - `site/index.html`: página inteira (HTML, CSS e JavaScript)
-- `site/img/`: telas dos sistemas e imagens dos agentes
+- `site/img/`: telas dos sistemas e imagem da agente MarIAh
 - `site/og.png`: imagem de prévia ao compartilhar o link
 - `docker-compose.yml`: nginx atrás do Traefik, no VPS
 
