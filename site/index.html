@@ -95,7 +95,7 @@ dialog button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;
 <nav aria-label="Principal"><a href="#inicio">Rudge Santana</a><a href="#agentes">Agentes</a><a href="#sistemas">Sistemas</a><a href="#engenharia">Engenharia</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><button id="lang" lang="en">English</button></nav>
 <div class="lead" id="inicio"><div><h1>Rudge Santana</h1><p class="role" lang="en">Data &amp; AI Engineer<span>Software &amp; Solutions</span></p></div>
 <div><img class="me" src="img/rudge.jpg" width="480" height="480" alt="Foto de Rudge Santana"><p>Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.</p>
-<div class="go"><a class="btn" href="#sistemas">Ver projetos</a><a class="btn alt" href="https://www.linkedin.com/in/rudgesantana/">LinkedIn</a></div></div></div>
+<div class="go"><a class="btn" href="#sistemas">Ver projetos</a><a class="btn alt" id="cv" href="cv/Rudge-Santana-Curriculo-PT.pdf" download>Baixar currículo</a><a class="btn alt" href="https://www.linkedin.com/in/rudgesantana/">LinkedIn</a></div></div></div>
 <div class="stage"><img src="img/crm-kanban-1600.webp" alt=""><img src="img/financas-familia-1600.webp" alt=""><img src="img/hub-central-1600.webp" alt="Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI"></div>
 </div></header>
 <main>
@@ -163,6 +163,7 @@ const en={
 'Principal':'Main','Sistemas':'Systems','Trajetória':'Experience','Contato':'Contact',
 'Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.':'I build production AI agents, automation systems and data pipelines. I work at 8April Tech and evaluate language models for global teams. Based in Araxá, Brazil.',
 'Foto de Rudge Santana':'Photo of Rudge Santana',
+'Baixar currículo':'Download résumé',
 'Ver projetos':'View projects',
 'Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI':'8April Hub screen with the ERP, Customer Service, Prospecting, Quotes and BI modules',
 'Em produção: responde clientes, qualifica contatos e executa ações nos sistemas da empresa.':'In production: it answers customers, qualifies contacts and takes action in company systems.',
@@ -247,7 +248,7 @@ const parts=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT
 while(walk.nextNode()){const n=walk.currentNode,pt=n.data.trim();if(pt&&!n.parentNode.closest('script,#lang'))parts.push([pt,v=>n.data=n.data.replace(n.data.trim(),()=>v)])}
 for(const e of document.querySelectorAll('[alt],[aria-label]'))for(const a of['alt','aria-label']){const pt=e.getAttribute(a);if(pt)parts.push([pt,v=>e.setAttribute(a,v)])}
 let lang='pt';
-const setLang=l=>{lang=l;for(const [pt,put] of parts)put(l==='en'?en[pt]||pt:pt);document.documentElement.lang=l==='en'?'en':'pt-BR';$('lang').textContent=l==='en'?'Português':'English';$('lang').lang=l==='en'?'pt-BR':'en'};
+const setLang=l=>{lang=l;for(const [pt,put] of parts)put(l==='en'?en[pt]||pt:pt);document.documentElement.lang=l==='en'?'en':'pt-BR';$('lang').textContent=l==='en'?'Português':'English';$('lang').lang=l==='en'?'pt-BR':'en';$('cv').href=l==='en'?'cv/Rudge-Santana-Resume-EN.pdf':'cv/Rudge-Santana-Curriculo-PT.pdf'};
 let saved;try{saved=localStorage.getItem('idioma')}catch{}
 setLang(location.hash==='#en'?'en':location.hash==='#pt'?'pt':saved||(/^pt/i.test(navigator.language)?'pt':'en'));
 addEventListener('hashchange',()=>{if(location.hash==='#en')setLang('en');if(location.hash==='#pt')setLang('pt')});

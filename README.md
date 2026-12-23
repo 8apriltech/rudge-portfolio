@@ -6,6 +6,7 @@ Site estático, sem etapa de build.
 
 - `site/index.html`: página inteira (HTML, CSS e JavaScript)
 - `site/img/`: telas dos sistemas e imagem da agente MarIAh
+- `site/cv/`: currículos em PDF; o botão entrega o do idioma da página
 - `site/og.png`: imagem de prévia ao compartilhar o link
 - `docker-compose.yml`: nginx atrás do Traefik e sincronização com o GitHub, no VPS
 
