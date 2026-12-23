@@ -92,46 +92,110 @@ dialog button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;
 @media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.arch{gap:0}.arch li,.arch li:last-child{border-top:0;border-left:2px solid var(--mint);padding:0 0 28px 24px}.arch li:last-child{padding-bottom:0}.arch li::before{top:4px;left:-8px}.cards,.cards.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:1fr}ol li{padding:18px 20px}.jobs article{grid-template-columns:1fr}
 .stage img:nth-child(3){width:88%;left:6%}nav{column-gap:18px}nav a{order:1}nav a:first-child{order:0;width:calc(100% - 140px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* visual */
+.hero{padding-top:16px}
+.lead{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-areas:"id fig" "say fig";grid-template-rows:auto 1fr;gap:0 24px;padding:0;align-items:start}
+.id{grid-area:id;padding-top:clamp(28px,5vw,72px);position:relative;z-index:2}.say{grid-area:say;padding:26px 0 clamp(36px,4vw,56px)}
+h1{font-size:clamp(60px,11vw,154px);line-height:.88;letter-spacing:-.05em}
+.role{margin-top:22px;font-size:clamp(27px,3.5vw,46px)}
+.lead .say>p{max-width:42ch}.say .cert{margin-top:26px}
+.fig{grid-area:fig;position:relative;align-self:end;height:clamp(420px,53vw,690px);--x:0;--y:0}
+.fig::before{content:"";position:absolute;left:50%;bottom:0;width:104%;aspect-ratio:1;border-radius:50%;background:var(--mint);transform:translate(-50%,15%)}
+.fig img{position:absolute;max-width:none}
+.fig .eu{left:50%;bottom:0;width:104%;height:auto;transform:translateX(-50%);--m:linear-gradient(#000 0 0) top/100% 62% no-repeat,radial-gradient(ellipse 50% 51.25% at 50% 64.1%,#000 99.6%,#0000);-webkit-mask:var(--m);mask:var(--m)}
+.fig img:not(.eu){border-radius:12px;box-shadow:0 22px 44px #040a4a80;transition:transform .35s ease-out}
+.fig .s1{width:62%;left:-13%;top:7%;transform:translate(calc(var(--x)*-26px),calc(var(--y)*-26px)) rotate(-7deg)}
+.fig .s2{width:58%;right:-15%;top:1%;transform:translate(calc(var(--x)*30px),calc(var(--y)*22px)) rotate(6deg)}
+.fig .s3{width:46%;right:-17%;top:37%;transform:translate(calc(var(--x)*46px),calc(var(--y)*34px)) rotate(-3deg)}
+.btn{transition:transform .15s,background .15s}.btn:hover{transform:translateY(-2px)}
+h2{font-size:clamp(36px,5.6vw,72px);letter-spacing:-.04em;line-height:1}
+.agents article{align-items:stretch;gap:32px 56px}.agents article>img{height:100%;min-height:320px;aspect-ratio:auto;border-radius:20px}
+.agents h3{font-size:clamp(32px,3.4vw,44px)}.agents small{display:block;margin-top:10px;font-size:14px;color:#aab1dc}
+.chat{display:grid;gap:8px;margin-top:24px;padding:20px;border-radius:20px;background:#161b40}
+.chat p{margin:0;max-width:84%;padding:10px 14px;border-radius:16px;line-height:1.4;font-size:16px}
+.chat .c{justify-self:end;background:var(--mint);color:var(--ink);border-bottom-right-radius:4px}.chat .m{justify-self:start;background:#fff;color:var(--ink);border-bottom-left-radius:4px}
+.chat .f{justify-self:start;padding:2px 0 2px 26px;position:relative;font-size:14px;color:#aab1dc}.chat .f::before{content:"";position:absolute;left:4px;top:7px;width:11px;height:11px;border-radius:50%;border:3px solid var(--mint)}
+.sub{font-size:clamp(25px,2.6vw,34px);margin-top:clamp(56px,7vw,88px)}.sub.first{margin-top:0}
+.flow li::before{animation:pulso 6s infinite both}.flow li:nth-child(2)::before{animation-delay:1s}.flow li:nth-child(3)::before{animation-delay:2s}.flow li:nth-child(4)::before{animation-delay:3s}.flow li:nth-child(5)::before{animation-delay:4s}
+@keyframes pulso{0%,30%,100%{box-shadow:0 0 0 0 #34f5c500}8%{box-shadow:0 0 0 10px #34f5c566}}
+.team{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 24px;position:relative}
+.team li,.team li:last-child{position:relative;background:#161b40;color:#d3d7f2;border-radius:16px;padding:22px 24px 26px}
+.team li b{color:#fff}.team li:first-child{grid-column:1/-1;justify-self:center;width:min(100%,460px);background:var(--mint);color:var(--ink);text-align:center}.team li:first-child b{color:var(--ink)}
+.team li:first-child::after,.team li:not(:first-child)::before{content:"";position:absolute;left:50%;width:2px;height:28px;background:var(--mint)}
+.team li:first-child::after{top:100%}.team li:not(:first-child)::before{bottom:100%}
+.team::before{content:"";position:absolute;left:16.4%;right:16.4%;top:var(--l,0);height:2px;background:none}
+.team li:nth-child(3)::after{content:"";position:absolute;bottom:calc(100% + 27px);left:calc(-50% - 24px);width:calc(200% + 48px);height:2px;background:var(--mint)}
+#sistemas{background:#fff}#sistemas .head{grid-template-columns:minmax(0,1fr)}#sistemas h2{max-width:15em}.grp{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.02em;margin-bottom:24px}
+.cards article{border:0;border-radius:20px;background:var(--pale);transition:transform .25s}.cards article:hover{transform:translateY(-6px)}
+.cards .zoom{order:2;margin-top:auto;border:0;padding:0 0 0 22px;overflow:hidden}.cards .zoom img{border-radius:12px 0 0 0;box-shadow:0 10px 34px #0a0d2433;transition:transform .35s}
+.cards article:hover .zoom img{transform:translate(-6px,-4px)}
+.cards article>div{flex:none;padding:26px 26px 24px}.cards a{margin-top:6px}
+.two article{color:#fff}.two article h3{font-size:clamp(28px,3vw,38px)}.two article p{color:#fffd;max-width:46ch}.two article a{color:#fff}
+.two article>div{padding:34px 34px 28px}.two .zoom{padding-left:34px}.two article:first-child{background:#24503a}.two article:last-child{background:#a34a00}
+.mint{background:var(--mint)}.mint .sub+p,.mint dd{color:#123b3a}.mint .head p{font-weight:500}
+.mint ol{gap:0 6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mint ol li,.mint ol li:last-child{background:var(--ink);color:#d3d7f2;padding:26px 22px 30px 40px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);margin-right:-20px}
+.mint ol li:first-child{padding-left:26px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);border-radius:14px 0 0 14px}
+.mint ol li:last-child{margin-right:0;background:var(--blue);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,20px 50%);border-radius:0 14px 14px 0}.mint ol b{color:#fff}
+.mint dl{margin-top:64px;padding-top:32px;border-top:2px solid var(--ink)}.mint dt{font-size:20px;line-height:1.25}
+.faixa{padding-block:clamp(44px,5vw,72px)}.nums{margin:0}.nums b{font-size:clamp(76px,10vw,136px);color:var(--mint);letter-spacing:-.06em;line-height:.9}.faixa .note{color:#fff;margin-top:28px}
+.jobs{position:relative}.jobs article{grid-template-columns:210px 1fr;border:0;padding:0 0 40px;position:relative;gap:8px 64px}.jobs article:last-child{padding-bottom:0}
+.jobs article::before{content:"";position:absolute;left:236px;top:12px;bottom:-12px;width:2px;background:#c9cde6}.jobs article:last-child::before{display:none}
+.jobs article::after{content:"";position:absolute;left:229px;top:7px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #c9cde6}
+.jobs article:has(.now)::after{background:var(--mint);border-color:var(--blue)}.jobs span{padding-top:2px}
+#contato h2{font-size:clamp(40px,6.6vw,88px)}#contato .contact{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}.contact li{border-color:#2d3468;padding:18px 0}.contact li a{color:var(--mint)}
+@media(max-width:1000px) and (min-width:761px){.mint ol{grid-template-columns:1fr 1fr;row-gap:6px}}
+@media(max-width:760px){
+.lead{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "fig" "say";grid-template-rows:none}.fig{height:auto;aspect-ratio:1/1.02;margin-top:20px;width:min(100%,460px);justify-self:center}.fig .s1{left:-6%}.fig .s2{right:-6%}.fig .s3{right:-6%}
+.say{background:var(--ink);margin:0 calc(-1*max(5vw,20px));padding:32px max(5vw,20px) 44px;position:relative}
+h1{font-size:clamp(60px,20vw,96px)}.agents article>img{height:auto;aspect-ratio:4/3}
+.team{grid-template-columns:minmax(0,1fr);gap:20px}.team li:first-child{width:100%}.team li::before,.team li::after{height:20px!important}.team li:nth-child(3)::after,.team li:first-child::after{display:none}
+.mint ol{grid-template-columns:minmax(0,1fr);gap:6px}.mint ol li,.mint ol li:first-child,.mint ol li:last-child{clip-path:none;margin:0;padding:18px 22px;border-radius:12px}
+.jobs article{grid-template-columns:minmax(0,1fr);padding:0 0 32px 30px}.jobs article::before{left:7px}.jobs article::after{left:0}
+#contato .contact{grid-template-columns:minmax(0,1fr)}.cards .zoom img{aspect-ratio:8/5}.two article>div{padding:26px}.two .zoom{padding-left:26px}}
+@media(prefers-reduced-motion:reduce){.flow li::before{animation:none}.cards article,.zoom img,.btn,.fig img{transition:none!important}}
 </style></head><body>
 <header class="band blue hero"><div class="in">
 <nav aria-label="Principal"><a href="#inicio">Rudge Santana</a><a href="#agentes">Agentes</a><a href="#sistemas">Sistemas</a><a href="#engenharia">Engenharia</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><button id="lang" lang="en">English</button></nav>
-<div class="lead" id="inicio"><div><h1>Rudge Santana</h1><p class="role" lang="en">Data &amp; AI Engineer<span>Software &amp; Solutions</span></p>
-<a class="cert" href="https://learn.microsoft.com/pt-br/users/rudgew/credentials/c80ad5bf1c6c2df9"><img src="img/microsoft-certified-associate-badge.svg" width="72" height="72" alt="Selo Microsoft Certified Associate"><span><b lang="en">Microsoft Certified</b><span lang="en">Fabric Data Engineer Associate</span></span></a></div>
-<div><img class="me" src="img/rudge.jpg" width="480" height="480" alt="Foto de Rudge Santana"><p>Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.</p>
-<div class="go"><a class="btn" href="#sistemas">Ver projetos</a><a class="btn alt" id="cv" href="cv/Rudge-Santana-Curriculo-PT.pdf" download>Baixar currículo</a><a class="btn alt" href="https://www.linkedin.com/in/rudgesantana/">LinkedIn</a></div></div></div>
-<div class="stage"><img src="img/crm-kanban-1600.webp" alt=""><img src="img/financas-familia-1600.webp" alt=""><img src="img/hub-central-1600.webp" alt="Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI"></div>
+<div class="lead" id="inicio">
+<div class="id"><h1>Rudge Santana</h1><p class="role" lang="en">Data &amp; AI Engineer<span>Software &amp; Solutions</span></p></div>
+<div class="fig" id="fig"><img class="s1" src="img/hub-central-1600.webp" alt=""><img class="s2" src="img/bi-visao-geral-1600.webp" alt=""><img class="s3" src="img/pousada-chico-1600.webp" alt=""><img class="eu" src="img/rudge-recorte.webp" width="900" height="878" alt="Foto de Rudge Santana"></div>
+<div class="say"><p>Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.</p>
+<div class="go"><a class="btn" href="#sistemas">Ver projetos</a><a class="btn alt" id="cv" href="cv/Rudge-Santana-Curriculo-PT.pdf" download>Baixar currículo</a><a class="btn alt" href="https://www.linkedin.com/in/rudgesantana/">LinkedIn</a></div>
+<a class="cert" href="https://learn.microsoft.com/pt-br/users/rudgew/credentials/c80ad5bf1c6c2df9"><img src="img/microsoft-certified-associate-badge.svg" width="72" height="72" alt="Selo Microsoft Certified Associate"><span><b lang="en">Microsoft Certified</b><span lang="en">Fabric Data Engineer Associate</span></span></a></div></div>
 </div></header>
 <main>
 <section class="band dark" id="agentes"><div class="in">
 <div class="head"><h2>Agentes de IA em produção</h2></div>
 <div class="agents">
-<article><img src="img/mariah.jpg" alt="Avatar da agente MarIAh"><div><h3>MarIAh</h3><p>Agente oficial da 8April, com atendimento 24 horas. Mantém a conversa, resolve pendências e executa ações de forma autônoma.</p><p>Em produção: responde clientes, qualifica contatos e executa ações nos sistemas da empresa.</p></div></article>
+<article><img src="img/mariah.jpg" alt="Avatar da agente MarIAh"><div><h3>MarIAh</h3><p>Agente oficial da 8April, com atendimento 24 horas. Mantém a conversa, resolve pendências e executa ações de forma autônoma.</p><p>Em produção: responde clientes, qualifica contatos e executa ações nos sistemas da empresa.</p>
+<div class="chat"><p class="c">Oi! Quero marcar uma reunião sobre automação.</p><p class="f"><span>Ferramenta:</span> <span>consultar agenda</span></p><p class="m">Claro! Tenho quinta às 10h ou às 14h. Qual fica melhor?</p><p class="c">Às 10h, por favor.</p><p class="f"><span>Ferramenta:</span> <span>agendar reunião</span></p><p class="m">Combinado! Reunião marcada para quinta, às 10h.</p></div><small>Conversa de exemplo</small></div></article>
 
 </div>
 <h3 class="sub">Por dentro da MarIAh</h3><p>O agente consulta o ERP, abre ordens de serviço e marca reuniões na agenda por tool calling.</p>
-<ol class="arch"><li><b>WhatsApp</b>A mensagem chega pela API oficial da Meta</li><li><b>FastAPI</b>Registra a conversa, filtra robôs e verifica se uma pessoa já assumiu</li><li><b>n8n</b>Orquestra o fluxo e transcreve os áudios</li><li><b>Agente com GPT-4.1 mini</b>Lembra das últimas 10 interações, em Postgres, e escolhe entre 8 ferramentas</li><li><b>Resposta e Central</b>O cliente recebe a resposta, e uma pessoa pode assumir e pausar a IA</li></ol>
+<ol class="arch flow"><li><b>WhatsApp</b>A mensagem chega pela API oficial da Meta</li><li><b>FastAPI</b>Registra a conversa, filtra robôs e verifica se uma pessoa já assumiu</li><li><b>n8n</b>Orquestra o fluxo e transcreve os áudios</li><li><b>Agente com GPT-4.1 mini</b>Lembra das últimas 10 interações, em Postgres, e escolhe entre 8 ferramentas</li><li><b>Resposta e Central</b>O cliente recebe a resposta, e uma pessoa pode assumir e pausar a IA</li></ol>
 <h3 class="sub">Um time de agentes com um coordenador</h3><p>Sobre a plataforma Paperclip, defini os papéis, as regras de delegação, a trava de custo e a aprovação humana antes de cada deploy. Entre as entregas do time estão os ícones do Hub e o menu de cotas de IA do ERP.</p>
-<ol class="arch"><li><b>Coordenador</b>Claude Sonnet divide o pedido em subtarefas e acompanha</li><li><b>Produção</b>Claude desenvolve as entregas</li><li><b>Scripts e revisão</b>Codex escreve scripts e revisa</li><li><b>Pesquisa</b>Antigravity, com Gemini, levanta informações</li></ol>
+<ol class="team"><li><b>Coordenador</b>Claude Sonnet divide o pedido em subtarefas e acompanha</li><li><b>Produção</b>Claude desenvolve as entregas</li><li><b>Scripts e revisão</b>Codex escreve scripts e revisa</li><li><b>Pesquisa</b>Antigravity, com Gemini, levanta informações</li></ol>
 </div></section>
 <section class="band" id="sistemas"><div class="in">
 <div class="head"><h2>Sistemas de gestão, do contrato ao indicador</h2><p>Clique em uma tela para ampliar. Os dados mostrados são fictícios.</p></div>
 <h3 class="grp">Feitos para clientes</h3><div class="cards two" id="clientes"></div>
 <h3 class="grp">Plataforma 8April</h3><div class="cards" id="plataforma"></div></div></section>
-<section class="band pale" id="engenharia"><div class="in">
+<section class="band mint" id="engenharia"><div class="in">
 <div class="head"><h2>Dados, deploy e operação</h2><p>O que acontece por trás das telas: de onde vêm os dados, como o código chega ao servidor e como sei que está tudo de pé.</p></div>
-<h3 class="sub" style="margin-top:0">Pipeline de prospecção</h3><p>Uma base com cerca de 600 empresas, em Python e SQLite, com sincronização incremental e limite de custo de API. O BI é atualizado de hora em hora, só com totais.</p>
+<h3 class="sub first">Pipeline de prospecção</h3><p>Uma base com cerca de 600 empresas, em Python e SQLite, com sincronização incremental e limite de custo de API. O BI é atualizado de hora em hora, só com totais.</p>
 <ol><li><b>Coleta</b>Google Places toda semana, base do agente todo dia</li><li><b>Tratamento</b>Remove duplicados e enriquece os cadastros</li><li><b>Pontuação</b>Regras ordenam as empresas por prioridade</li><li><b>Aprovação e BI</b>Uma pessoa revisa a fila, e o funil alimenta o BI</li></ol>
 <h3 class="sub">Do commit à produção</h3><p>Um push publica a versão nova no servidor, e eu fico sabendo se algo sair do normal.</p>
 <ol><li><b>Push na main</b>O código vai para o GitHub</li><li><b>GitHub Actions</b>Acessa o servidor por SSH</li><li><b>VPS com Docker</b>Recebe e serve a versão nova</li><li><b>Grafana e Telegram</b>Monitoram e avisam</li></ol>
-<div class="nums"><div><b>11</b>endereços web no ar</div><div><b>25</b>contêineres em execução</div><div><b>7</b>workflows n8n ativos</div><div><b>6</b>projetos com deploy via GitHub Actions</div></div><p class="note">Situação do servidor em dezembro de 2026.</p>
 <dl><div><dt>Engenharia de IA</dt><dd>LLMs, agentes, RAG, LangChain, LangGraph, MCP e avaliação de modelos</dd></div><div><dt>Engenharia de dados</dt><dd>Python, SQL, Databricks, Spark, Microsoft Fabric, ETL/ELT</dd></div><div><dt>Software</dt><dd>FastAPI, APIs REST, JavaScript, n8n, Git</dd></div><div><dt>DevOps e infraestrutura</dt><dd>GitHub Actions, CI/CD, Docker, Linux, VPS, Traefik, Grafana, Prometheus</dd></div><div><dt>BI e bancos de dados</dt><dd>Power BI, DAX, PostgreSQL, SQL Server</dd></div></dl>
 </div></section>
+<section class="band blue faixa"><div class="in"><div class="nums"><div><b>11</b>endereços web no ar</div><div><b>25</b>contêineres em execução</div><div><b>7</b>workflows n8n ativos</div><div><b>6</b>projetos com deploy via GitHub Actions</div></div><p class="note">Situação do servidor em dezembro de 2026.</p></div></section>
 <section class="band" id="trajetoria"><div class="in"><div class="head"><h2>Do suporte à engenharia de IA</h2><p>Conheci os processos por dentro antes de automatizá-los: suporte, BI, ciência de dados e IA.</p></div><div class="jobs" id="jobs"></div></div></section>
 <section class="band pale" id="formacao"><div class="in"><div class="head"><h2>Formação e certificações</h2></div>
 <div class="edu"><div><h3>Formação</h3><ul><li><b>Pós-graduação em Ciência de Dados e IA</b>Anhanguera, em andamento, até junho de 2027</li><li><b>Bacharelado em Ciências Contábeis</b>UNIARAXÁ, 2009 a 2013</li></ul></div>
 <div><h3>Certificações</h3><ul><li class="ms"><img src="img/microsoft-certified-associate-badge.svg" width="112" height="112" alt="Selo Microsoft Certified Associate"><div><b lang="en">Microsoft Certified: Fabric Data Engineer Associate</b><span>Exame DP-700, engenharia de dados com Microsoft Fabric</span><a href="https://learn.microsoft.com/pt-br/users/rudgew/credentials/c80ad5bf1c6c2df9">Ver credencial da Microsoft</a></div></li><li><b>EF SET C2</b>Inglês<a href="https://cert.efset.org/pt/A44gZW">Ver certificado EF SET</a></li><li><b>TOEFL</b>Inglês</li><li><b>LGPD: Fundamentos</b>Proteção de dados</li><li><b>Introduction to Computer Science and Programming Using Python</b>Programação</li></ul></div>
 <div><h3>Idiomas</h3><ul><li><b>Português</b>Nativo</li><li><b>Inglês</b>Profissional completo</li><li><b>Espanhol</b>Profissional</li></ul></div></div></div></section>
-<section class="band blue" id="contato"><div class="in contact">
+<section class="band dark" id="contato"><div class="in contact">
 <div><h2>Tem um projeto ou uma vaga em mente?</h2><p style="margin-top:18px;max-width:46ch">Converso com empresas que querem automatizar processos e com equipes, no Brasil e no exterior, que buscam alguém para IA, dados e software. Em português, inglês ou espanhol.</p></div>
 <ul><li>WhatsApp <a href="https://wa.me/5534991094313">+55 34 99109-4313</a></li><li>E-mail <a href="mailto:rudgew@gmail.com">rudgew@gmail.com</a></li><li>LinkedIn <a href="https://www.linkedin.com/in/rudgesantana/">rudgesantana</a></li><li>GitHub <a href="https://github.com/8apriltech">8apriltech</a></li><li>Site da 8April <a href="https://8april.com.br">8april.com.br</a></li></ul>
 </div></section></main>
@@ -167,6 +231,8 @@ const en={
 'Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.':'I build production AI agents, automation systems and data pipelines. I work at 8April Tech and evaluate language models for global teams. Based in Araxá, Brazil.',
 'Foto de Rudge Santana':'Photo of Rudge Santana',
 'Selo Microsoft Certified Associate':'Microsoft Certified Associate badge','Exame DP-700, engenharia de dados com Microsoft Fabric':'Exam DP-700, data engineering with Microsoft Fabric',
+'Oi! Quero marcar uma reunião sobre automação.':'Hi! I’d like to book a meeting about automation.','Ferramenta:':'Tool:','consultar agenda':'check calendar','agendar reunião':'book meeting',
+'Claro! Tenho quinta às 10h ou às 14h. Qual fica melhor?':'Sure! I have Thursday at 10 am or 2 pm. Which works better?','Às 10h, por favor.':'10 am, please.','Combinado! Reunião marcada para quinta, às 10h.':'Done! Your meeting is booked for Thursday at 10 am.','Conversa de exemplo':'Sample conversation',
 'Baixar currículo':'Download résumé',
 'Ver projetos':'View projects',
 'Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI':'8April Hub screen with the ERP, Customer Service, Prospecting, Quotes and BI modules',
@@ -258,6 +324,7 @@ setLang(location.hash==='#en'?'en':location.hash==='#pt'?'pt':saved||(/^pt/i.tes
 addEventListener('hashchange',()=>{if(location.hash==='#en')setLang('en');if(location.hash==='#pt')setLang('pt')});
 $('lang').addEventListener('click',()=>{setLang(lang==='en'?'pt':'en');try{localStorage.setItem('idioma',lang)}catch{}});
 $('sistemas').addEventListener('click',e=>{const b=e.target.closest('.zoom');if(!b)return;const alt=b.querySelector('img').alt;$('big').innerHTML=b.dataset.telas.split(' ').map(f=>`<img src="img/${f}-1600.webp" alt="${alt}">`).join('');$('dlg').showModal();$('dlg').scrollTop=0});
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)$('fig').closest('header').addEventListener('pointermove',e=>{$('fig').style.setProperty('--x',(e.clientX/innerWidth-.5).toFixed(3));$('fig').style.setProperty('--y',(e.clientY/innerHeight-.5).toFixed(3))});
 $('fechar').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 }</script></body></html>
