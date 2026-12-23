@@ -1,47 +1,30 @@
-name: Deploy to VPS
+name: Verify live site
 
+# O VPS busca a main sozinho a cada 2 minutos; aqui so conferimos se chegou
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/deploy.yml"]
+    paths: ["site/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-prod-rudge-portfolio
-  cancel-in-progress: false
+  group: verify-live
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      VPS_HOST: ${{ secrets.VPS_HOST }}
-      VPS_USER: ${{ secrets.VPS_USER }}
-      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-
-      - name: Check secrets
-        id: check
+      - name: Wait for the live page to match
         run: |
-          if [ -n "$VPS_HOST" ] && [ -n "$VPS_USER" ] && [ -n "$VPS_SSH_KEY" ] && [ -n "$VPS_KNOWN_HOSTS" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::Deploy ignorado: faltam os secrets VPS_HOST, VPS_USER, VPS_SSH_KEY e VPS_KNOWN_HOSTS."
-          fi
-
-      - name: Copy site to VPS
-        if: steps.check.outputs.ready == 'true'
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
-          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          rsync -rlz --chmod=D755,F644 -e "ssh -i ~/.ssh/id_deploy" site/ "$VPS_USER@$VPS_HOST:/opt/rudge-portfolio-site/"
-
-      - name: Verify live page
-        if: steps.check.outputs.ready == 'true'
-        run: curl -fsS --retry 3 https://rudge.8april.com.br/ | cmp - site/index.html
+          for i in $(seq 20); do
+            curl -fsS -m 10 https://rudge.8april.com.br/ -o /tmp/live.html && cmp -s /tmp/live.html site/index.html && echo "Site atualizado" && exit 0
+            sleep 15
+          done
+          echo "::error::O site no ar ainda nao corresponde ao repositorio."
+          exit 1

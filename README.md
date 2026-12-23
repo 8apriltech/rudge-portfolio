@@ -7,7 +7,7 @@ Site estático, sem etapa de build.
 - `site/index.html`: página inteira (HTML, CSS e JavaScript)
 - `site/img/`: telas dos sistemas e imagem da agente MarIAh
 - `site/og.png`: imagem de prévia ao compartilhar o link
-- `docker-compose.yml`: nginx atrás do Traefik, no VPS
+- `docker-compose.yml`: nginx atrás do Traefik e sincronização com o GitHub, no VPS
 
 ## Editar
 
@@ -18,5 +18,7 @@ Para ver localmente, abra `site/index.html` no navegador. Com `#en` no final do 
 
 ## Publicar
 
-Um push em `main` que altere `site/` copia os arquivos para `/opt/rudge-portfolio-site` no VPS.
-O deploy precisa dos secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` e `VPS_KNOWN_HOSTS` neste repositório. Sem eles, é ignorado com um aviso. Arquivos removidos do repositório não são apagados do servidor.
+Basta enviar para a `main`. No VPS, o contêiner `rudge-portfolio-sync` busca este repositório a cada 2 minutos, e o nginx serve a pasta `site/` dessa cópia. Não é preciso nenhuma credencial. O GitHub Actions confere se a página no ar ficou igual à do repositório.
+
+- Não reescreva o histórico da `main` (force push): a sincronização só aceita avanços.
+- O `docker-compose.yml` não se atualiza sozinho: se ele mudar, atualize o projeto `rudge-portfolio` no Docker Manager da Hostinger.

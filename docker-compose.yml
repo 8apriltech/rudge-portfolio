@@ -3,8 +3,15 @@ services:
     image: nginx:alpine
     container_name: rudge-portfolio
     restart: unless-stopped
+    depends_on:
+      sync:
+        condition: service_healthy
     volumes:
-      - /opt/rudge-portfolio-site:/usr/share/nginx/html:ro
+      - /opt/rudge-portfolio-repo:/repo:ro
+    command:
+      - sh
+      - -c
+      - sed -i 's#/usr/share/nginx/html#/repo/site#' /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'
     networks:
       - root_default
     labels:
@@ -15,6 +22,32 @@ services:
       - traefik.http.routers.rudge-portfolio.tls=true
       - traefik.http.routers.rudge-portfolio.tls.certresolver=letsencrypt
       - traefik.http.services.rudge-portfolio.loadbalancer.server.port=80
+
+  # Busca a branch main a cada 2 minutos; o nginx serve a pasta site/ dessa copia
+  sync:
+    image: alpine/git:latest
+    container_name: rudge-portfolio-sync
+    restart: unless-stopped
+    init: true
+    volumes:
+      - /opt/rudge-portfolio-repo:/repo
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          if [ -d /repo/.git ]; then
+            git -C /repo pull -q --ff-only origin main
+          else
+            git clone -q -b main https://github.com/8apriltech/rudge-portfolio.git /repo && echo "clonado"
+          fi
+          sleep 120
+        done
+    healthcheck:
+      test: ["CMD", "test", "-s", "/repo/site/index.html"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
 networks:
   root_default:
     external: true
