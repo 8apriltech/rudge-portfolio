@@ -36,6 +36,7 @@ nav a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;font-w
 nav button{min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font:700 16px Onest,system-ui,sans-serif;cursor:pointer}nav button:hover{background:#fff;color:var(--ink)}
 .lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 48px;align-items:end;padding:clamp(40px,6vw,80px) 0 clamp(32px,4vw,56px)}
 h1{font-size:clamp(52px,9vw,116px)}
+.me{width:clamp(132px,13vw,176px);height:auto;border-radius:14px;margin-bottom:22px}
 .role{margin-top:14px;font-size:clamp(25px,3.3vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--mint)}.role span{display:block;color:#fff;font-weight:500;font-size:.62em;letter-spacing:0;margin-top:6px}
 .lead div>p:not(.role){font-size:clamp(18px,1.7vw,21px);max-width:44ch}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -93,7 +94,7 @@ dialog button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;
 <header class="band blue hero"><div class="in">
 <nav aria-label="Principal"><a href="#inicio">Rudge Santana</a><a href="#agentes">Agentes</a><a href="#sistemas">Sistemas</a><a href="#engenharia">Engenharia</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><button id="lang" lang="en">English</button></nav>
 <div class="lead" id="inicio"><div><h1>Rudge Santana</h1><p class="role" lang="en">Data &amp; AI Engineer<span>Software &amp; Solutions</span></p></div>
-<div><p>Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.</p>
+<div><img class="me" src="img/rudge.jpg" width="480" height="480" alt="Foto de Rudge Santana"><p>Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.</p>
 <div class="go"><a class="btn" href="#sistemas">Ver projetos</a><a class="btn alt" href="https://www.linkedin.com/in/rudgesantana/">LinkedIn</a></div></div></div>
 <div class="stage"><img src="img/crm-kanban-1600.webp" alt=""><img src="img/financas-familia-1600.webp" alt=""><img src="img/hub-central-1600.webp" alt="Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI"></div>
 </div></header>
@@ -161,6 +162,7 @@ $('jobs').innerHTML=jobs.map(([p,c,d,n])=>`<article><span${/hoje/.test(p)?' clas
 const en={
 'Principal':'Main','Sistemas':'Systems','Trajetória':'Experience','Contato':'Contact',
 'Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.':'I build production AI agents, automation systems and data pipelines. I work at 8April Tech and evaluate language models for global teams. Based in Araxá, Brazil.',
+'Foto de Rudge Santana':'Photo of Rudge Santana',
 'Ver projetos':'View projects',
 'Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI':'8April Hub screen with the ERP, Customer Service, Prospecting, Quotes and BI modules',
 'Em produção: responde clientes, qualifica contatos e executa ações nos sistemas da empresa.':'In production: it answers customers, qualifies contacts and takes action in company systems.',
