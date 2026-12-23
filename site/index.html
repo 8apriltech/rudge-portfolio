@@ -64,7 +64,7 @@ ol li{background:var(--blue);color:#fff;padding:24px 22px 32px}
 ol li:last-child{background:var(--mint);color:var(--ink)}
 ol b{display:block;font-size:21px;line-height:1.2;margin-bottom:8px}
 dl{margin:48px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px 32px}
-.sub{margin-top:56px}.sub+p{margin:8px 0 24px;max-width:60ch;color:var(--soft)}
+.sub{margin-top:56px}.sub+p{margin:8px 0 24px;max-width:72ch;color:var(--soft)}
 dt{font-weight:700}dd{margin:4px 0 0;color:var(--soft)}
 .jobs article{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;padding:24px 0;border-top:1px solid #c9cde6}
 .jobs span{font-weight:500;color:var(--soft)}.jobs .now{color:var(--blue);font-weight:700}.jobs p{margin-top:6px;max-width:72ch;color:var(--soft)}.jobs small{display:block;margin-top:6px;font-size:14px;font-weight:500}
@@ -74,17 +74,24 @@ dt{font-weight:700}dd{margin:4px 0 0;color:var(--soft)}
 .contact li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:14px 0;border-top:1px solid #8f9dff}
 .contact li a{font-weight:700;overflow-wrap:anywhere}
 footer{padding:24px max(5vw,20px);background:var(--ink);color:#d3d7f2;font-size:15px}
+.arch{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:28px 20px}
+.arch li,.arch li:last-child{position:relative;background:none;color:#d3d7f2;padding:22px 0 0;border-top:2px solid var(--mint)}
+.arch li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--mint)}
+.arch b{color:#fff}.dark .sub+p{color:#d3d7f2;margin-bottom:36px;max-width:72ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 32px;margin-top:40px}
+.nums b{display:block;font-size:52px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--blue);margin-bottom:8px}
+.note{margin-top:16px;font-size:14px;color:var(--soft)}
 dialog{border:0;padding:0;background:none;max-width:min(1600px,96vw);max-height:94vh;overflow:auto}
 dialog::backdrop{background:#040617e6}
 dialog img{display:block;border-radius:10px;width:100%}dialog img+img{margin-top:16px}
 dialog button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--mint);color:var(--ink);font:700 16px Onest,system-ui,sans-serif;cursor:pointer}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.cards,.cards.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:1fr}ol li{padding:18px 20px}.jobs article{grid-template-columns:1fr}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.arch{gap:0}.arch li,.arch li:last-child{border-top:0;border-left:2px solid var(--mint);padding:0 0 28px 24px}.arch li:last-child{padding-bottom:0}.arch li::before{top:4px;left:-8px}.cards,.cards.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:1fr}ol li{padding:18px 20px}.jobs article{grid-template-columns:1fr}
 .stage img:nth-child(3){width:88%;left:6%}nav{column-gap:18px}nav a{order:1}nav a:first-child{order:0;width:calc(100% - 140px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="band blue hero"><div class="in">
-<nav aria-label="Principal"><a href="#inicio">Rudge Santana</a><a href="#agentes">Agente de IA</a><a href="#sistemas">Sistemas</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><button id="lang" lang="en">English</button></nav>
+<nav aria-label="Principal"><a href="#inicio">Rudge Santana</a><a href="#agentes">Agentes</a><a href="#sistemas">Sistemas</a><a href="#engenharia">Engenharia</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><button id="lang" lang="en">English</button></nav>
 <div class="lead" id="inicio"><div><h1>Rudge Santana</h1><p class="role" lang="en">Data &amp; AI Engineer<span>Software &amp; Solutions</span></p></div>
 <div><p>Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.</p>
 <div class="go"><a class="btn" href="#sistemas">Ver projetos</a><a class="btn alt" href="https://www.linkedin.com/in/rudgesantana/">LinkedIn</a></div></div></div>
@@ -92,19 +99,27 @@ dialog button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;
 </div></header>
 <main>
 <section class="band dark" id="agentes"><div class="in">
-<div class="head"><h2>Agente de IA que atende no WhatsApp</h2></div>
+<div class="head"><h2>Agentes de IA em produção</h2></div>
 <div class="agents">
 <article><img src="img/mariah.jpg" alt="Avatar da agente MarIAh"><div><h3>MarIAh</h3><p>Agente oficial da 8April, com atendimento 24 horas. Mantém a conversa, resolve pendências e executa ações de forma autônoma.</p><p>Em produção: responde clientes, qualifica contatos e executa ações nos sistemas da empresa.</p></div></article>
-</div></div></section>
+
+</div>
+<h3 class="sub">Por dentro da MarIAh</h3><p>O agente consulta o ERP, abre ordens de serviço e marca reuniões na agenda por tool calling.</p>
+<ol class="arch"><li><b>WhatsApp</b>A mensagem chega pela API oficial da Meta</li><li><b>FastAPI</b>Registra a conversa, filtra robôs e verifica se uma pessoa já assumiu</li><li><b>n8n</b>Orquestra o fluxo e transcreve os áudios</li><li><b>Agente com GPT-4.1 mini</b>Lembra das últimas 10 interações, em Postgres, e escolhe entre 8 ferramentas</li><li><b>Resposta e Central</b>O cliente recebe a resposta, e uma pessoa pode assumir e pausar a IA</li></ol>
+<h3 class="sub">Um time de agentes com um coordenador</h3><p>Sobre a plataforma Paperclip, defini os papéis, as regras de delegação, a trava de custo e a aprovação humana antes de cada deploy. Entre as entregas do time estão os ícones do Hub e o menu de cotas de IA do ERP.</p>
+<ol class="arch"><li><b>Coordenador</b>Claude Sonnet divide o pedido em subtarefas e acompanha</li><li><b>Produção</b>Claude desenvolve as entregas</li><li><b>Scripts e revisão</b>Codex escreve scripts e revisa</li><li><b>Pesquisa</b>Antigravity, com Gemini, levanta informações</li></ol>
+</div></section>
 <section class="band" id="sistemas"><div class="in">
 <div class="head"><h2>Sistemas de gestão, do contrato ao indicador</h2><p>Clique em uma tela para ampliar. Os dados mostrados são fictícios.</p></div>
 <h3 class="grp">Feitos para clientes</h3><div class="cards two" id="clientes"></div>
 <h3 class="grp">Plataforma 8April</h3><div class="cards" id="plataforma"></div></div></section>
-<section class="band pale"><div class="in">
-<div class="head"><h2>Como as peças se conectam</h2><p>O contato entra pelo WhatsApp e chega ao painel do gestor sem ser digitado de novo.</p></div>
-<ol><li><b>WhatsApp</b>O lead chega</li><li><b>Agente de IA</b>Qualifica e responde</li><li><b>CRM e ERP</b>Registram e sincronizam</li><li><b>Painel de BI</b>Mostra o resultado em tempo real</li></ol>
+<section class="band pale" id="engenharia"><div class="in">
+<div class="head"><h2>Dados, deploy e operação</h2><p>O que acontece por trás das telas: de onde vêm os dados, como o código chega ao servidor e como sei que está tudo de pé.</p></div>
+<h3 class="sub" style="margin-top:0">Pipeline de prospecção</h3><p>Uma base com cerca de 600 empresas, em Python e SQLite, com sincronização incremental e limite de custo de API. O BI é atualizado de hora em hora, só com totais.</p>
+<ol><li><b>Coleta</b>Google Places toda semana, base do agente todo dia</li><li><b>Tratamento</b>Remove duplicados e enriquece os cadastros</li><li><b>Pontuação</b>Regras ordenam as empresas por prioridade</li><li><b>Aprovação e BI</b>Uma pessoa revisa a fila, e o funil alimenta o BI</li></ol>
 <h3 class="sub">Do commit à produção</h3><p>Um push publica a versão nova no servidor, e eu fico sabendo se algo sair do normal.</p>
 <ol><li><b>Push na main</b>O código vai para o GitHub</li><li><b>GitHub Actions</b>Acessa o servidor por SSH</li><li><b>VPS com Docker</b>Recebe e serve a versão nova</li><li><b>Grafana e Telegram</b>Monitoram e avisam</li></ol>
+<div class="nums"><div><b>11</b>endereços web no ar</div><div><b>25</b>contêineres em execução</div><div><b>7</b>workflows n8n ativos</div><div><b>6</b>projetos com deploy via GitHub Actions</div></div><p class="note">Situação do servidor em dezembro de 2026.</p>
 <dl><div><dt>Engenharia de IA</dt><dd>LLMs, agentes, RAG, LangChain, LangGraph, MCP e avaliação de modelos</dd></div><div><dt>Engenharia de dados</dt><dd>Python, SQL, Databricks, Spark, Microsoft Fabric, ETL/ELT</dd></div><div><dt>Software</dt><dd>FastAPI, APIs REST, JavaScript, n8n, Git</dd></div><div><dt>DevOps e infraestrutura</dt><dd>GitHub Actions, CI/CD, Docker, Linux, VPS, Traefik, Grafana, Prometheus</dd></div><div><dt>BI e bancos de dados</dt><dd>Power BI, DAX, PostgreSQL, SQL Server</dd></div></dl>
 </div></section>
 <section class="band" id="trajetoria"><div class="in"><div class="head"><h2>Do suporte à engenharia de IA</h2><p>Conheci os processos por dentro antes de automatizá-los: suporte, BI, ciência de dados e IA.</p></div><div class="jobs" id="jobs"></div></div></section>
@@ -148,7 +163,6 @@ const en={
 'Construo agentes de IA em produção, sistemas de automação e pipelines de dados. Trabalho na 8April Tech e avalio modelos de linguagem para equipes globais. De Araxá, Minas Gerais.':'I build production AI agents, automation systems and data pipelines. I work at 8April Tech and evaluate language models for global teams. Based in Araxá, Brazil.',
 'Ver projetos':'View projects',
 'Tela do 8April Hub, com os módulos ERP, Central de Atendimento, Prospecção, Orçamentos e BI':'8April Hub screen with the ERP, Customer Service, Prospecting, Quotes and BI modules',
-'Agente de IA que atende no WhatsApp':'AI agent that handles customers on WhatsApp',
 'Em produção: responde clientes, qualifica contatos e executa ações nos sistemas da empresa.':'In production: it answers customers, qualifies contacts and takes action in company systems.',
 'Avatar da agente MarIAh':'Avatar of the MarIAh agent',
 'Agente oficial da 8April, com atendimento 24 horas. Mantém a conversa, resolve pendências e executa ações de forma autônoma.':'8April’s official agent, available around the clock. It holds conversations, resolves open issues and acts autonomously.',
@@ -164,11 +178,48 @@ const en={
 'Uma central única para navegar entre os módulos comerciais, financeiros, operacionais e de atendimento.':'A single hub for moving between the sales, finance, operations and customer service modules.',
 'Ordens de serviço':'Work orders','Serviços, prazos, status de atendimento e valores da operação em um só lugar.':'Services, deadlines, status and amounts for the whole operation in one place.',
 'Finanças da Família':'Family Finances','Receitas, despesas e orçamento do casal, com a evolução do saldo e dos gastos mês a mês.':'A couple’s income, expenses and budget, with month-by-month balance and spending trends.',
+'A mensagem chega pela API oficial da Meta':'The message arrives through Meta’s official API',
+'Registra a conversa, filtra robôs e verifica se uma pessoa já assumiu':'Logs the conversation, filters bots and checks whether a person has taken over',
+'Orquestra o fluxo e transcreve os áudios':'Orchestrates the flow and transcribes voice messages',
+'Agente com GPT-4.1 mini':'GPT-4.1 mini agent',
+'Lembra das últimas 10 interações, em Postgres, e escolhe entre 8 ferramentas':'Remembers the last 10 interactions, in Postgres, and chooses among 8 tools',
+'Resposta e Central':'Reply and inbox',
+'O cliente recebe a resposta, e uma pessoa pode assumir e pausar a IA':'The customer gets the reply, and a person can take over and pause the AI',
+'Coordenador':'Coordinator',
+'Claude Sonnet divide o pedido em subtarefas e acompanha':'Claude Sonnet splits the request into subtasks and tracks them',
+'Produção':'Production',
+'Claude desenvolve as entregas':'Claude builds the deliverables',
+'Scripts e revisão':'Scripts and review',
+'Codex escreve scripts e revisa':'Codex writes scripts and reviews',
+'Pesquisa':'Research',
+'Antigravity, com Gemini, levanta informações':'Antigravity, with Gemini, gathers information',
+'Coleta':'Collection',
+'Google Places toda semana, base do agente todo dia':'Google Places weekly, the agent’s database daily',
+'Tratamento':'Processing',
+'Remove duplicados e enriquece os cadastros':'Removes duplicates and enriches records',
+'Pontuação':'Scoring',
+'Regras ordenam as empresas por prioridade':'Rules rank companies by priority',
+'Aprovação e BI':'Approval and BI',
+'Uma pessoa revisa a fila, e o funil alimenta o BI':'A person reviews the queue, and the funnel feeds BI',
+'endereços web no ar':'live web addresses',
+'contêineres em execução':'running containers',
+'workflows n8n ativos':'active n8n workflows',
+'projetos com deploy via GitHub Actions':'projects deployed via GitHub Actions',
+'Agentes de IA em produção':'AI agents in production',
+'Por dentro da MarIAh':'Inside MarIAh',
+'O agente consulta o ERP, abre ordens de serviço e marca reuniões na agenda por tool calling.':'The agent queries the ERP, opens work orders and books meetings on the calendar through tool calling.',
+'Um time de agentes com um coordenador':'A team of agents with a coordinator',
+'Sobre a plataforma Paperclip, defini os papéis, as regras de delegação, a trava de custo e a aprovação humana antes de cada deploy. Entre as entregas do time estão os ícones do Hub e o menu de cotas de IA do ERP.':'On top of the Paperclip platform, I defined the roles, delegation rules, cost cap and human approval before every deploy. The team’s deliverables include the Hub icons and the AI quota menu in the ERP.',
+'Dados, deploy e operação':'Data, deployment and operations',
+'O que acontece por trás das telas: de onde vêm os dados, como o código chega ao servidor e como sei que está tudo de pé.':'What happens behind the screens: where data comes from, how code reaches the server and how I know everything is up.',
+'Pipeline de prospecção':'Prospecting pipeline',
+'Uma base com cerca de 600 empresas, em Python e SQLite, com sincronização incremental e limite de custo de API. O BI é atualizado de hora em hora, só com totais.':'A database of around 600 companies, in Python and SQLite, with incremental sync and an API cost limit. BI is refreshed hourly, with totals only.',
+'Situação do servidor em dezembro de 2026.':'Server status in December 2026.',
+'Agentes':'Agents',
+'Engenharia':'Engineering',
 'Do commit à produção':'From commit to production','Um push publica a versão nova no servidor, e eu fico sabendo se algo sair do normal.':'A push ships the new version to the server, and I hear about it if something looks off.',
 'Push na main':'Push to main','O código vai para o GitHub':'Code goes to GitHub','Acessa o servidor por SSH':'Connects to the server over SSH','VPS com Docker':'VPS with Docker','Recebe e serve a versão nova':'Pulls and serves the new version','Grafana e Telegram':'Grafana and Telegram','Monitoram e avisam':'Monitor and notify',
 'DevOps e infraestrutura':'DevOps and infrastructure',
-'Como as peças se conectam':'How the pieces connect','O contato entra pelo WhatsApp e chega ao painel do gestor sem ser digitado de novo.':'A contact comes in through WhatsApp and reaches the manager’s dashboard without being retyped.',
-'O lead chega':'The lead arrives','Agente de IA':'AI agent','Qualifica e responde':'Qualifies and replies','CRM e ERP':'CRM and ERP','Registram e sincronizam':'Record and sync','Painel de BI':'BI dashboard','Mostra o resultado em tempo real':'Shows results in real time',
 'Engenharia de IA':'AI engineering','LLMs, agentes, RAG, LangChain, LangGraph, MCP e avaliação de modelos':'LLMs, agents, RAG, LangChain, LangGraph, MCP and model evaluation',
 'Engenharia de dados':'Data engineering','FastAPI, APIs REST, JavaScript, n8n, Git':'FastAPI, REST APIs, JavaScript, n8n, Git','BI e bancos de dados':'BI and databases',
 'Do suporte à engenharia de IA':'From support to AI engineering',
