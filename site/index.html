@@ -51,10 +51,11 @@ h1{font-size:clamp(52px,9vw,116px)}
 .agents p{margin-top:8px;color:#d3d7f2;max-width:56ch}
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
 .work article:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:end}
-.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;margin-bottom:18px}
-.work article:nth-child(3n+1) .zoom{margin:0}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.work figure{margin:0 0 18px}.work figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:var(--soft)}
+.work article:nth-child(3n+1) figure{margin:0}
 .zoom img{width:100%;aspect-ratio:8/5;object-fit:cover;object-position:0 0}
-.work p{margin-top:8px;color:var(--soft)}.work small{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--blue)}.work p+a,.work small+a{display:flex;align-items:center;width:fit-content;min-height:44px;color:var(--blue);font-weight:700}
+.work p{margin-top:8px;color:var(--soft)}.work p+a{display:flex;align-items:center;width:fit-content;min-height:44px;color:var(--blue);font-weight:700}
 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
 ol li{background:var(--blue);color:#fff;padding:24px 22px 32px}
 ol li:last-child{background:var(--mint);color:var(--ink)}
@@ -130,7 +131,7 @@ const jobs=[
 ['Jan 2024 – mai 2024','Analista de Inteligência em Tecnologia e Inovação, Wolihub','Painéis em Power BI, consultas em SQL Server e apoio ao front-end de ferramentas internas de análise.'],
 ['Abr 2022 – fev 2024','Analista de Sistemas e Suporte, Woli','Suporte técnico a clientes, manutenção e otimização de bancos SQL e análise de sistemas.']];
 const $=i=>document.getElementById(i);
-$('work').innerHTML=work.map(([f,t,d,n,u])=>`<article><button class="zoom" aria-label="Ampliar tela: ${t}"><img src="img/${f}-1600.webp" alt="Tela do sistema ${t}"></button><div><h3>${t}</h3><p>${d}</p>${n?`<small>${n}</small>`:''}${u?`<a href="${u}">Ver site da pousada</a>`:''}</div></article>`).join('');
+$('work').innerHTML=work.map(([f,t,d,n,u])=>`<article><figure><button class="zoom" aria-label="Ampliar tela: ${t}"><img src="img/${f}-1600.webp" alt="Tela do sistema ${t}"></button>${n?`<figcaption>${n}</figcaption>`:''}</figure><div><h3>${t}</h3><p>${d}</p>${u?`<a href="${u}">Ver site da pousada</a>`:''}</div></article>`).join('');
 $('jobs').innerHTML=jobs.map(([p,c,d,n])=>`<article><span${/hoje/.test(p)?' class="now"':''}>${p}</span><div><h3>${c}</h3><p>${d}</p>${n?`<small>${n}</small>`:''}</div></article>`).join('');
 // Inglês: cada texto em português da página e sua tradução. Para abrir direto em inglês, use o link com #en no final.
 const en={
