@@ -145,7 +145,8 @@ h2{font-size:clamp(36px,5.6vw,72px);letter-spacing:-.04em;line-height:1}
 .cards article:hover .zoom img{transform:translate(-6px,-4px)}
 .cards article>div{flex:none;padding:26px 26px 24px}.cards a{margin-top:6px}
 .two article{color:#fff}.two article h3{font-size:clamp(28px,3vw,38px)}.two article p{color:#fffd;max-width:46ch}.two article a{color:#fff}
-.two article>div{padding:34px 34px 28px}.two .zoom{padding-left:34px}.two article:first-child{background:#24503a}.two article:last-child{background:#a34a00}
+.two article>div{padding:34px 34px 28px}.two .zoom{padding-left:34px}.two article:first-child{background:#24503a}.two article:nth-child(2){background:#a34a00}.two article:nth-child(3){background:#07506a}
+@media(min-width:761px){.two article:nth-child(3){grid-column:1/-1;flex-direction:row;align-items:stretch}.two article:nth-child(3)>div{flex:0 0 38%;justify-content:center;padding:40px 12px 40px 34px}.two article:nth-child(3) .zoom{flex:1;width:auto;padding:34px 0 0 22px}.two article:nth-child(3) .zoom img{aspect-ratio:2/1}}
 .mint{background:var(--mint)}.mint .sub+p,.mint dd{color:#123b3a}.mint .head p{font-weight:500}
 .mint ol{gap:0 6px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .mint ol li,.mint ol li:last-child{background:var(--ink);color:#d3d7f2;padding:26px 22px 30px 40px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);margin-right:-20px}
@@ -221,6 +222,7 @@ h1{font-size:clamp(60px,20vw,96px)}.agents article>img{height:auto;aspect-ratio:
 const work=[
 ['pousada-chico','Pousada do Chicó','Reservas, hóspedes, mapa de ocupação e tarifas em um só painel, com sincronização com o Booking e pagamentos pelo Asaas. O site público recebe reservas diretas.','https://pousadadochico.8april.com.br/'],
 ['crm-imoveis-funil crm-imoveis-painel','CRM imobiliário','Funil da campanha ao fechamento, régua de follow-up e WhatsApp integrado, com um painel que mostra ao corretor quem chamar primeiro.'],
+['morada-imoveis morada-painel','Morada Imobiliária','Catálogo de imóveis, clientes, corretores e financeiro em um só sistema, com rateio de comissões e emissão de boletos e PIX pelo Asaas.'],
 ['erp-visao-geral','8April ERP','Contratos, receitas, parcelas e cobranças em um painel integrado, com os módulos comercial e de ordens de serviço lado a lado.'],
 ['bi-visao-geral','8April BI','Contratos, receitas, ordens de serviço e custos viram indicadores visuais para acompanhar o desempenho do negócio.'],
 ['crm-kanban','CRM','Leads e oportunidades em um Kanban, com etapas de negociação e histórico de relacionamento.'],
@@ -237,8 +239,8 @@ const jobs=[
 ['Abr 2022 – fev 2024','Analista de Sistemas e Suporte, Woli','Suporte técnico a clientes, manutenção e otimização de bancos SQL e análise de sistemas.']];
 const $=i=>document.getElementById(i);
 const card=([f,t,d,u])=>`<article><button class="zoom" data-telas="${f}" aria-label="Ampliar tela: ${t}"><img src="img/${f.split(' ')[0]}-1600.webp" alt="Tela do sistema ${t}"></button><div><h3>${t}</h3><p>${d}</p>${u?`<a href="${u}">Ver site da pousada</a>`:''}</div></article>`;
-$('clientes').innerHTML=work.slice(0,2).map(card).join('');
-$('plataforma').innerHTML=work.slice(2).map(card).join('');
+$('clientes').innerHTML=work.slice(0,3).map(card).join('');
+$('plataforma').innerHTML=work.slice(3).map(card).join('');
 $('jobs').innerHTML=jobs.map(([p,c,d,n])=>`<article><span${/hoje/.test(p)?' class="now"':''}>${p}</span><div><h3>${c}</h3><p>${d}</p>${n?`<small>${n}</small>`:''}</div></article>`).join('');
 // Inglês: cada texto em português da página e sua tradução. Para abrir direto em inglês, use o link com #en no final.
 const en={
@@ -259,6 +261,7 @@ const en={
 'CRM imobiliário':'Real estate CRM','Funil da campanha ao fechamento, régua de follow-up e WhatsApp integrado, com um painel que mostra ao corretor quem chamar primeiro.':'A pipeline from campaign to closing, follow-up sequences and built-in WhatsApp, with a dashboard that shows the agent who to call first.',
 'Sistemas de gestão, do contrato ao indicador':'Management systems, from contract to KPI',
 'Clique em uma tela para ampliar. Os dados mostrados são fictícios.':'Click a screen to enlarge it. Interfaces are in Portuguese and all data shown is fictitious.',
+'Catálogo de imóveis, clientes, corretores e financeiro em um só sistema, com rateio de comissões e emissão de boletos e PIX pelo Asaas.':'Property listings, clients, agents and finances in one system, with commission splits and bank slips and PIX charges issued through Asaas.',
 'Feitos para clientes':'Built for clients','Plataforma 8April':'8April platform',
 'Contratos, receitas, parcelas e cobranças em um painel integrado, com os módulos comercial e de ordens de serviço lado a lado.':'Contracts, revenue, installments and billing in one integrated dashboard, with the sales and work order modules side by side.',
 'Contratos, receitas, ordens de serviço e custos viram indicadores visuais para acompanhar o desempenho do negócio.':'Contracts, revenue, work orders and costs become visual indicators for tracking business performance.',
